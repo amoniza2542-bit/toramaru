@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Screen Live</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+
+header{
+  padding:20px;
+  background:#111827;
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#2563eb;
+  color:white;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+video{
+  width:90%;
+  max-width:900px;
+  margin-top:20px;
+  border-radius:10px;
+  background:black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Live Screen Share</h2>
+<button onclick="startShare()">เริ่มแชร์จอ</button>
+<button onclick="stopShare()">หยุดแชร์</button>
+</header>
+
+<video id="video" autoplay playsinline></video>
+
+<script>
+let stream;
+
+async function startShare(){
+  try{
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video:true,
+      audio:true
+    });
+    document.getElementById("video").srcObject = stream;
+  }catch(err){
+    alert("ยกเลิกการแชร์");
+  }
+}
+
+function stopShare(){
+  if(stream){
+    stream.getTracks().forEach(track=>track.stop());
+  }
+}
+</script>
+
+</body>
+</html>
